@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-06
+
+- The Go build image is the current `golang:1.26.11-bookworm` digest. No behaviour change.
+
 ## [0.1.11] - 2026-11-27
 
 ### Fixed
