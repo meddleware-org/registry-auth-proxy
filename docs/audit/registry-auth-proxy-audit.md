@@ -1557,6 +1557,7 @@ verify` pinned to the workflow, F12).
    cannot show it without a verdict endpoint. Options: (a) an alert rule on `kube_job_status_failed{job_name=~"origin-lock-probe-.*"}`
    (recommended; needs the platform's alerting path, not examined here); (b) a tiny in-cluster endpoint that
    serves the last verdict for platform-probe to read. Left open: it is a platform design choice.
+   **(Answered 2026-12-06, D168: option (a) is already in place through the generic `CronJobLastRunFailed` rule in `k8s/clusters/meddleware-org/monitoring/vmalert/rules/alerts.yaml`, which covers any CronJob: the probe is the hourly CronJob `origin-lock-probe`, so two failed runs in a row (the newest schedule more than two hours past the newest success, for 10 minutes) raise a warning to the ntfy receiver; its unit test is `tests/alerts_test.yaml`. A probe that has never succeeded has no success series and is not seen; the first run after a deploy is checked by hand.)**
 
 ## Risks
 
@@ -1715,6 +1716,7 @@ verify` pinned to the workflow, F12).
 - 2026-11-26 — Part B documentation pass and first application of the DOCS, RFC, IOP, PRIV and CONF lenses (above, "Part B documentation pass"). Baseline before editing: `go vet`, `go test -race` (60 tests). Every tracked file annotated
   to the documentation standard; `CONTRIBUTING.md` and `.golangci.yml` added; README and CLAUDE.md corrected. Found and fixed **F25** (a rejected URL repeated in the start-up error), **F26** (a negative refresh margin) and
   **F27** (documentation drift). Re-run after editing: `go vet` (and `-tags load`), `go test -race` (62 tests), golangci-lint 2.15.0 (0 issues). Counts: F1 to F27.
+- 2026-12-06 — OQ9 answered: a failed origin-lock probe reaches the operator through `CronJobLastRunFailed` (any CronJob), tested in `alerts_test.yaml`; no new rule or verdict endpoint is needed.
 
 ## Pre-save consistency checklist (this pass)
 
