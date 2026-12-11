@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.13] - 2026-12-11
+
+- Go 1.26.12 (toolchain and builder image): fixes GO-2026-7037 and GO-2026-7049 in `net/http`, which govulncheck reported against 1.26.11.
+
 ## [0.1.12] - 2026-12-06
 
 - The Go build image is the current `golang:1.26.11-bookworm` digest. No behaviour change.
